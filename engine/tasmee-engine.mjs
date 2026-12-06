@@ -147,7 +147,8 @@ const toArr = (x) => {
 function micSource(onSamples, onLevel, onEnd) {
   // PipeWire مباشرة: s16 أحادي 16 كيلوهرتز
   const tryCmds = [
-    ["pw-record", ["--rate", "16000", "--channels", "1", "--format", "s16", "-"]],
+    // --raw: منذ PipeWire 1.6.12 يكتب pw-record على stdout بحاوية AU (big-endian) ما لم يُطلب الخام
+    ["pw-record", ["--raw", "--rate", "16000", "--channels", "1", "--format", "s16", "-"]],
     ["parecord", ["--rate=16000", "--channels=1", "--format=s16le", "--raw"]],
     ["arecord", ["-q", "-f", "S16_LE", "-r", "16000", "-c", "1", "-t", "raw"]],
   ];
